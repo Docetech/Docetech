@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manejo de Incidente y Recuperación Informática // Erradicación de la Amenaza: Comandos Windows + R en Manejo de Incidentes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fondo tecnológico luminoso con gradientes vibrantes, rejilla y líneas de datos animadas */
+        .cyber-light-bg {
+            background-color: #f4f7ff;
+            background-image: 
+                radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 92% 14%, rgba(168, 85, 247, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 85% 88%, rgba(16, 185, 129, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 14% 86%, rgba(251, 113, 133, 0.20) 0%, transparent 45%),
+                linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            position: relative;
+        }
+
+        /* Líneas de telemetría / datos desplazándose suavemente */
+        .data-stream-line {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.35), rgba(168, 85, 247, 0.45), rgba(16, 185, 129, 0.35), transparent);
+            pointer-events: none;
+            z-index: 0;
+            animation: scanLine 9s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { top: -5%; opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { top: 105%; opacity: 0; }
+        }
+
+        /* Tarjetas Glassmorphism Tecnológicas */
+        .tech-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .tech-card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(79, 70, 229, 0.22);
+        }
+
+        /* Animación de pulso luminoso en bordes/iconos */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.28); }
+            50% { box-shadow: 0 0 20px 4px rgba(56, 189, 248, 0.25); }
+        }
+
+        .neon-glow-badge {
+            animation: glowPulse 2.8s infinite;
+        }
+
+        /* Animación flotante suave para SVGs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .svg-float {
+            animation: floatSlow 3.4s ease-in-out infinite;
+        }
+
+        /* Animación de apertura de ventana Ejecutar */
+        @keyframes popWindow {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .run-window-anim {
+            animation: popWindow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Hoja de Cuaderno Tecnológica Vibrante */
+        .notebook-tech {
+            background-color: #ffffff;
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(165, 180, 252, 0.35) 32px);
+            background-size: 100% 32px;
+            border-left: 7px solid #8b5cf6;
+        }
+
+        /* Ocultar scrollbar en pestañas horizontales pero mantener scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Transición fluida al cambiar de sección */
+        .section-panel {
+            animation: sectionEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="cyber-light-bg text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-200 selection:text-slate-900">
+    <!-- Línea de datos animada de fondo -->
+    <div class="data-stream-line" aria-hidden="true"></div>
+
+    <!-- Notificación Toast Flotante Animada -->
+    <div id="toast-notification" class="fixed bottom-20 sm:bottom-20 right-4 left-4 sm:left-auto sm:max-w-sm z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-white/95 backdrop-blur-md border-2 border-cyan-400 text-slate-800 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3">
+        <div id="toast-icon" class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="text-xs sm:text-sm font-semibold" id="toast-message">Mensaje del sistema</div>
+    </div>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN POR 5 SECCIONES (STICKY) -->
+    <header class="sticky top-0 z-40 bg-white/88 backdrop-blur-xl border-b-2 border-indigo-200/70 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-3 pb-2">
+            <!-- Fila Superior: Marca + Indicador de Sección -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 via-violet-500 to-fuchsia-500 p-[2px] shadow-md neon-glow-badge shrink-0">
+                        <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center text-violet-600">
+                            <i class="fa-solid fa-microchip text-base"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-extrabold text-slate-900 text-sm sm:text-base leading-tight flex items-center gap-1.5">
+                            <span>DoceTech:1ro Informática</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-mono text-xs shadow-xs">Miss.Sonia</span>
+                        </h1>
+                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Manejo de Incidentes y Recuperación Informática</p>
+                    </div>
+                </div>
+
+                <!-- Badge Sección Actual -->
+                <div class="flex items-center gap-2 bg-gradient-to-r from-cyan-50 via-violet-50 to-fuchsia-50 border border-violet-300 px-3 py-1 rounded-full shadow-2xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 animate-ping"></span>
+                    <span id="step-indicator-text" class="text-xs font-mono font-extrabold text-violet-800">Sección 1 de 5</span>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso Superior Animada -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-2.5 border border-slate-200/70">
+                <div id="global-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 transition-all duration-500 ease-out rounded-full shadow-xs" style="width: 20%"></div>
+            </div>
+
+            <!-- Pestañas de Navegación Deslizables (5 Secciones) -->
+            <nav id="step-tabs-container" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Secciones de la clase">
+                <button onclick="irASeccion(1)" id="tab-btn-1" class="step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-sm">
+                    <span class="w-5 h-5 rounded-lg bg-white/25 text-white text-[11px] flex items-center justify-center font-extrabold">1</span>
+                    <span>Inicio</span>
+                </button>
+                <button onclick="irASeccion(2)" id="tab-btn-2" class="step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:border-cyan-300 hover:text-cyan-700">
+                    <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-700 text-[11px] flex items-center justify-center font-bold">2</span>
+                    <span>Comandos Windows</span>
+                </button>
+                <button onclick="irASeccion(3)" id="tab-btn-3" class="step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:border-violet-300 hover:text-violet-700">
+                    <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-700 text-[11px] flex items-center justify-center font-bold">3</span>
+                    <span>Simulador Win+R</span>
+                </button>
+                <button onclick="irASeccion(4)" id="tab-btn-4" class="step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:border-amber-300 hover:text-amber-700">
+                    <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-700 text-[11px] flex items-center justify-center font-bold">4</span>
+                    <span>Conceptos para Cuaderno</span>
+                </button>
+                <button onclick="irASeccion(5)" id="tab-btn-5" class="step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700">
+                    <span class="w-5 h-5 rounded-lg bg-slate-100 text-slate-700 text-[11px] flex items-center justify-center font-bold">5</span>
+                    <span>Evaluación y Tarea</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE SECCIONES -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- =====================================================================
+             SECCIÓN 1: INICIO Y CICLO DE INCIDENTES
+        ====================================================================== -->
+        <section id="seccion-1" class="section-panel space-y-6">
+            <div class="tech-card border-2 border-cyan-300/80 rounded-3xl p-5 sm:p-8 shadow-md">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+                    <!-- Bienvenida Docente y Rapidez con Win + R -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-100 via-violet-100 to-fuchsia-100 border border-violet-300 text-violet-800 text-xs font-extrabold">
+                            <i class="fa-solid fa-bolt text-cyan-600"></i> Introducción • Erradicación de la amenaza
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                            Eliminación e Identificación: <span class="bg-gradient-to-r from-cyan-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent font-mono"> Windows + R</span>
+                        </h2>
+
+                        <!-- Tarjeta Docente -->
+                        <div class="bg-gradient-to-br from-cyan-50/90 via-white to-violet-50/90 border-2 border-indigo-200/80 rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-2xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-sm sm:text-base text-slate-900">¡Saludos Estudiantes!</h3>
+                                    <p class="text-xs text-cyan-700 font-semibold">¿Por qué usar la ventana Ejecutar en una emergencia?</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                                "Cuando un equipo se congela por un archivo sospechoso, el antivirus presenta fallos o el disco llega al límite durante un incidente, navegar por menús toma un tiempo valioso. Con <strong class="text-violet-700 font-mono">Windows + R</strong> abrimos al instante la consola <em>Ejecutar</em> para inspeccionar temporales, erradicar malware y recuperar el sistema. Esta acción permite poner en práctica la eliminación de Componentes maliciosos y la identificación de brechas de seguridad  explotadas."
+                            </p>
+                        </div>
+
+                        <!-- 4 Comandos en Chips Luminosos -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                            <button onclick="irASeccion(2)" class="tech-card-lift bg-rose-50 hover:bg-rose-100/80 border-2 border-rose-300 rounded-2xl p-2.5 text-center transition">
+                                <code class="font-mono font-extrabold text-rose-700 text-xs sm:text-sm block">mrt</code>
+                                <span class="text-[11px] font-semibold text-rose-900">Erradica</span>
+                            </button>
+                            <button onclick="irASeccion(2)" class="tech-card-lift bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-2.5 text-center transition">
+                                <code class="font-mono font-extrabold text-amber-700 text-xs sm:text-sm block">temp</code>
+                                <span class="text-[11px] font-semibold text-amber-900">Temp Sistema</span>
+                            </button>
+                            <button onclick="irASeccion(2)" class="tech-card-lift bg-cyan-50 hover:bg-cyan-100/80 border-2 border-cyan-300 rounded-2xl p-2.5 text-center transition">
+                                <code class="font-mono font-extrabold text-cyan-700 text-xs sm:text-sm block">%temp%</code>
+                                <span class="text-[11px] font-semibold text-cyan-900">Temp Usuario</span>
+                            </button>
+                            <button onclick="irASeccion(2)" class="tech-card-lift bg-emerald-50 hover:bg-emerald-100/80 border-2 border-emerald-300 rounded-2xl p-2.5 text-center transition">
+                                <code class="font-mono font-extrabold text-emerald-700 text-xs sm:text-sm block">cleanmgr</code>
+                                <span class="text-[11px] font-semibold text-emerald-900">Recupera</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Diagrama Interactivo del Ciclo de Incidentes (SVG Animado) -->
+                    <div class="lg:col-span-6 bg-white/95 border-2 border-violet-200 rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-display font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+                                <i class="fa-solid fa-satellite-dish text-violet-600 animate-pulse"></i> Ciclo de Incidentes
+                            </span>
+                            <span class="text-[11px] bg-violet-100 text-violet-800 px-2.5 py-0.5 rounded-full font-bold">Haz clic en cada etapa</span>
+                        </div>
+
+                        <!-- SVG con micro-animaciones y nodos interactivos -->
+                        <svg viewBox="0 0 400 260" class="w-full h-auto select-none svg-float">
+                            <defs>
+                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#06b6d4"/>
+                                    <stop offset="50%" stop-color="#8b5cf6"/>
+                                    <stop offset="100%" stop-color="#10b981"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Circuito conector animado -->
+                            <rect x="95" y="60" width="210" height="140" rx="28" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-dasharray="8,6">
+                                <animate attributeName="stroke-dashoffset" from="0" to="56" dur="4s" repeatCount="indefinite"/>
+                            </rect>
+
+                            <!-- Núcleo central -->
+                            <circle cx="200" cy="130" r="30" fill="#eef2ff" stroke="#818cf8" stroke-width="2.5"/>
+                            <circle cx="200" cy="130" r="36" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="3,3">
+                                <animateTransform attributeName="transform" type="rotate" from="0 200 130" to="360 200 130" dur="12s" repeatCount="indefinite"/>
+                            </circle>
+                            <text x="200" y="128" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="800" font-family="JetBrains Mono">WIN+R</text>
+                            <text x="200" y="140" text-anchor="middle" fill="#6d28d9" font-size="8" font-weight="700" font-family="Plus Jakarta Sans">RESPUESTA</text>
+
+                            <!-- 1. Detección -->
+                            <g id="svg-node-1" class="cursor-pointer transition-transform duration-200 hover:scale-105" style="transform-origin: 95px 60px;" onclick="mostrarInfoCiclo(1)">
+                                <rect x="12" y="18" width="166" height="74" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="95" y="48" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">1. DETECCIÓN</text>
+                                <text x="95" y="66" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700" font-family="JetBrains Mono">temp & %temp%</text>
+                                <text x="95" y="80" text-anchor="middle" fill="#d97706" font-size="8.5" font-family="Inter">Inspeccionar de archivos</text>
+                            </g>
+
+                            <!-- 2. Contención / Erradicación -->
+                            <g id="svg-node-2" class="cursor-pointer transition-transform duration-200 hover:scale-105" style="transform-origin: 305px 60px;" onclick="mostrarInfoCiclo(2)">
+                                <rect x="222" y="18" width="166" height="74" rx="16" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="305" y="48" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">2. CONTENCIÓN / ERRAD.</text>
+                                <text x="305" y="66" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700" font-family="JetBrains Mono">mrt + limpieza temp</text>
+                                <text x="305" y="80" text-anchor="middle" fill="#e11d48" font-size="8.5" font-family="Inter">Neutralizar amenazas</text>
+                            </g>
+
+                            <!-- 3. Recuperación -->
+                            <g id="svg-node-3" class="cursor-pointer transition-transform duration-200 hover:scale-105" style="transform-origin: 305px 200px;" onclick="mostrarInfoCiclo(3)">
+                                <rect x="222" y="162" width="166" height="74" rx="16" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+                                <text x="305" y="192" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">3. RECUPERACIÓN</text>
+                                <text x="305" y="210" text-anchor="middle" fill="#047857" font-size="10" font-weight="700" font-family="JetBrains Mono">cleanmgr</text>
+                                <text x="305" y="224" text-anchor="middle" fill="#059669" font-size="8.5" font-family="Inter">Liberar Espacio y estabilidad</text>
+                            </g>
+
+                            <!-- 4. Post-Incidente -->
+                            <g id="svg-node-4" class="cursor-pointer transition-transform duration-200 hover:scale-105" style="transform-origin: 95px 200px;" onclick="mostrarInfoCiclo(4)">
+                                <rect x="12" y="162" width="166" height="74" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                                <text x="95" y="192" text-anchor="middle" fill="#075985" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">4. POST-INCIDENTE</text>
+                                <text x="95" y="210" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700" font-family="JetBrains Mono">logs + prevención</text>
+                                <text x="95" y="224" text-anchor="middle" fill="#0284c7" font-size="8.5" font-family="Inter">Registrar eventos e incidentes</text>
+                            </g>
+                        </svg>
+
+                        <!-- Detalle Animado de la Etapa Seleccionada -->
+                        <div id="ciclo-detalle-box" class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-cyan-50 to-violet-50 border-2 border-indigo-200 text-xs sm:text-sm text-slate-700 leading-relaxed transition-all">
+                            <strong class="text-indigo-800 flex items-center gap-1.5 mb-1">
+                                <i class="fa-solid fa-wand-magic-sparkles text-violet-600"></i> Toca una etapa del ciclo para ver detalles
+                            </strong>
+                            <span>Descubre cómo <code>mrt</code>, <code>temp</code>, <code>%temp%</code> y <code>cleanmgr</code> acompañan cada fase del incidente.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 2: COMANDOS (mrt, temp, %temp%, cleanmgr)
+        ====================================================================== -->
+        <section id="seccion-2" class="section-panel hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-cyan-100 to-violet-100 border border-cyan-300 text-cyan-900 text-xs font-extrabold">
+                    <i class="fa-solid fa-terminal text-violet-600"></i> Activando conocimientos
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Los 4 Comandos con <span class="text-violet-600 font-mono">Windows + R</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm">
+                    Elige un comando para ver <strong>cómo se usa</strong>, <strong>para qué sirve</strong> y <strong>por qué es clave en incidentes y recuperación</strong>.
+                </p>
+            </div>
+
+            <!-- Pestañas / Tarjetas Interactivas de los 4 Comandos -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+                <button onclick="seleccionarComando('mrt')" id="btn-cmd-mrt" class="tech-card-lift p-3.5 sm:p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-left transition shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <code class="font-mono font-extrabold text-rose-700 text-base sm:text-lg">mrt</code>
+                        <i class="fa-solid fa-shield-virus text-rose-500 text-base"></i>
+                    </div>
+                    <span class="text-xs font-bold text-rose-950 block">Anti-Malware Nativo</span>
+                </button>
+
+                <button onclick="seleccionarComando('temp')" id="btn-cmd-temp" class="tech-card-lift p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-400 text-left transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <code class="font-mono font-extrabold text-amber-700 text-base sm:text-lg">temp</code>
+                        <i class="fa-solid fa-server text-amber-500 text-base"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 block">Temp del Sistema</span>
+                </button>
+
+                <button onclick="seleccionarComando('%temp%')" id="btn-cmd-%temp%" class="tech-card-lift p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-cyan-400 text-left transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <code class="font-mono font-extrabold text-cyan-700 text-base sm:text-lg">%temp%</code>
+                        <i class="fa-solid fa-user-secret text-cyan-500 text-base"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 block">Temp del Usuario</span>
+                </button>
+
+                <button onclick="seleccionarComando('cleanmgr')" id="btn-cmd-cleanmgr" class="tech-card-lift p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-emerald-400 text-left transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <code class="font-mono font-extrabold text-emerald-700 text-base sm:text-lg">cleanmgr</code>
+                        <i class="fa-solid fa-broom text-emerald-500 text-base"></i>
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 block">Liberador de Disco</span>
+                </button>
+            </div>
+
+            <!-- Panel Detallado con Ilustración SVG Animada y 3 Pilares -->
+            <div id="panel-comando-activo" class="tech-card border-2 border-rose-300 rounded-3xl p-5 sm:p-8 shadow-md transition-all">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Diferencia Clave: temp vs %temp% -->
+            <div class="bg-gradient-to-r from-amber-50 via-white to-cyan-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+                <div class="space-y-1">
+                    <span class="text-xs font-display font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-code-compare text-cyan-600"></i> Diferencia Clave: <code>temp</code> vs <code>%temp%</code>
+                    </span>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <code class="font-mono font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">temp</code> abre <code class="font-mono text-xs">C:\Windows\Temp</code> (sistema operativo, requiere Administrador), mientras que <code class="font-mono font-bold text-cyan-800 bg-cyan-100 px-1.5 py-0.5 rounded">%temp%</code> abre <code class="font-mono text-xs">AppData\Local\Temp</code> (perfil del usuario, sitio común de archivos descargados o scripts de phishing).
+                    </p>
+                </div>
+                <button onclick="irASeccion(3)" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:opacity-95 text-white text-xs font-display font-bold shadow-sm transition flex items-center gap-1.5">
+                    <span>Abrir Simulador</span>
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 3: SIMULADOR INTERACTIVO WIN + R
+        ====================================================================== -->
+        <section id="seccion-3" class="section-panel hidden space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-violet-100 to-emerald-100 border border-violet-300 text-violet-900 text-xs font-extrabold">
+                    <i class="fa-solid fa-gamepad text-emerald-600"></i> Práctica 
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Simulador <span class="bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-transparent font-mono"> Comandos Win + R</span>
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm">
+                    Usa los botones o escribe <code class="font-mono font-bold text-rose-600">mrt</code>, <code class="font-mono font-bold text-amber-600">temp</code>, <code class="font-mono font-bold text-cyan-600">%temp%</code> o <code class="font-mono font-bold text-emerald-600">cleanmgr</code> y pulsa <strong>Ejecutar</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Ventana Simulada "Ejecutar" de Windows con Animación -->
+                <div id="win-run-window" class="lg:col-span-5 bg-white rounded-3xl overflow-hidden border-2 border-cyan-400 shadow-lg run-window-anim">
+                    <div class="bg-gradient-to-r from-cyan-500 via-violet-600 to-fuchsia-500 px-4 py-3 flex items-center justify-between text-white">
+                        <div class="flex items-center gap-2 text-xs font-display font-extrabold tracking-wide">
+                            <i class="fa-brands fa-windows text-sm"></i>
+                            <span>Ejecutar (Windows + R)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-100 to-violet-100 border border-cyan-300 text-violet-700 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Escribe el comando del sistema o carpeta temporal y observa cómo responde Windows:
+                            </p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="run-command-input" class="text-xs font-bold text-slate-700">Abrir:</label>
+                            <input type="text" id="run-command-input" placeholder="Ej: mrt, temp, %temp%, cleanmgr" autocomplete="off"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-indigo-200 focus:border-violet-500 rounded-xl text-sm font-mono font-bold text-slate-900 focus:outline-none transition">
+                        </div>
+
+                        <!-- Botones Rápidos de Autocompletado -->
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-bold text-slate-500 block">Autocompletado rápido:</span>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button type="button" onclick="autocompletarComando('mrt')" class="py-2 bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 hover:border-rose-400 rounded-xl text-xs font-mono font-extrabold text-rose-700 transition">mrt</button>
+                                <button type="button" onclick="autocompletarComando('temp')" class="py-2 bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 hover:border-amber-400 rounded-xl text-xs font-mono font-extrabold text-amber-700 transition">temp</button>
+                                <button type="button" onclick="autocompletarComando('%temp%')" class="py-2 bg-cyan-50 hover:bg-cyan-100 border-2 border-cyan-200 hover:border-cyan-400 rounded-xl text-xs font-mono font-extrabold text-cyan-700 transition">%temp%</button>
+                                <button type="button" onclick="autocompletarComando('cleanmgr')" class="py-2 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 hover:border-emerald-400 rounded-xl text-xs font-mono font-extrabold text-emerald-700 transition">cleanmgr</button>
+                            </div>
+                        </div>
+
+                        <!-- Botones Ejecutar / Limpiar -->
+                        <div class="flex gap-2.5 pt-2 border-t border-slate-100">
+                            <button type="button" onclick="correrSimuladorWinR()" class="flex-1 py-2.5 bg-gradient-to-r from-cyan-500 via-violet-600 to-fuchsia-500 hover:opacity-95 rounded-xl text-xs font-display font-extrabold text-white shadow-sm active:scale-95 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Ejecutar</span>
+                            </button>
+                            <button type="button" onclick="resetearSimuladorWinR()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-700 transition">
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visor Animado de Ruta, Análisis e Impacto en Recuperación -->
+                <div class="lg:col-span-7 tech-card border-2 border-violet-200 rounded-3xl p-5 sm:p-6 min-h-[330px] flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-3 mb-4">
+                            <span class="text-xs font-display font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                                <i class="fa-solid fa-wave-square text-cyan-600"></i> Visor de Diagnóstico y Recuperación
+                            </span>
+                            <span id="sim-badge" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Listo</span>
+                        </div>
+
+                        <!-- Barra de Progreso Animada -->
+                        <div id="sim-progress-box" class="hidden mb-4 space-y-1.5">
+                            <div class="flex justify-between text-xs font-mono font-bold text-violet-700">
+                                <span id="sim-progress-text">Iniciando proceso...</span>
+                                <span id="sim-progress-pct">0%</span>
+                            </div>
+                            <div class="w-full h-3 bg-violet-100 rounded-full overflow-hidden border border-violet-200">
+                                <div id="sim-progress-fill" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 transition-all duration-200 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Contenido de Resultado -->
+                        <div id="sim-visor-contenido" class="space-y-3 text-sm">
+                            <div class="flex flex-col items-center justify-center py-8 text-center space-y-2.5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-100 to-violet-100 text-violet-600 flex items-center justify-center text-2xl svg-float">
+                                    <i class="fa-solid fa-radar"></i>
+                                </div>
+                                <p class="max-w-sm text-xs sm:text-sm text-slate-500">
+                                    Ejecuta un comando en la ventana <strong class="text-slate-800">Win + R</strong> para ver su <strong class="text-cyan-700">ruta</strong>, <strong class="text-violet-700">tipo de análisis/limpieza</strong> e <strong class="text-emerald-700">impacto en recuperación</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nota Docente al Pie del Visor -->
+                    <div id="sim-nota-docente" class="hidden mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-cyan-50 to-violet-50 border border-violet-200 text-xs sm:text-sm text-slate-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 4: APUNTES PARA EL CUADERNO
+        ====================================================================== -->
+        <section id="seccion-4" class="section-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold mb-1">
+                        <i class="fa-solid fa-pen-nib text-amber-600"></i> Guía de Estudio
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Apuntes para el Cuaderno</h2>
+                    <p class="text-slate-600 text-xs sm:text-sm">Resume las ideas claves.</p>
+                </div>
+                <button onclick="copiarResumenCuaderno()" id="btn-copiar-apuntes" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:opacity-95 text-white font-display font-bold text-xs shadow-sm active:scale-95 transition flex items-center gap-2 self-start sm:self-auto">
+                    <i class="fa-regular fa-copy text-sm"></i>
+                    <span>Copiar Resumen</span>
+                </button>
+            </div>
+
+            <!-- Cuaderno Tecnológico -->
+            <div class="notebook-tech rounded-3xl p-5 sm:p-8 shadow-md border-2 border-indigo-200/80 space-y-5">
+                <div class="flex flex-wrap justify-between items-center border-b-2 border-violet-200 pb-3 gap-2">
+                    <span class="font-display font-extrabold text-base sm:text-lg text-slate-900">
+                        <i class="fa-solid fa-bookmark text-violet-600 mr-1.5"></i> Eliminación de Componentes maliciosos e identificación de Brechas de Seguridad utilizando Comandos Windows + R
+                    </span>
+                    <span class="text-xs font-mono font-bold bg-violet-100 text-violet-800 px-3 py-1 rounded-full">Cuaderno Digital</span>
+                </div>
+
+                <!-- Definiciones Clave -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="bg-cyan-50/90 p-4 rounded-2xl border border-cyan-200">
+                        <h3 class="font-display font-extrabold text-cyan-900 mb-1">¿Por qué usar Windows + R?</h3>
+                        <p class="text-slate-700 leading-relaxed">
+                            Abre de inmediato el cuadro <strong>Ejecutar</strong> para lanzar diagnósticos, carpetas temporales o utilidades de limpieza sin depender de menús lentos o bloqueados durante un incidente.
+                        </p>
+                    </div>
+                    <div class="bg-violet-50/90 p-4 rounded-2xl border border-violet-200">
+                        <h3 class="font-display font-extrabold text-violet-900 mb-1">Principio de Evidencia y Limpieza</h3>
+                        <p class="text-slate-700 leading-relaxed">
+                            Antes de borrar archivos sospechosos (<code class="font-mono">.exe, .vbs, .ps1</code>) en <code class="font-mono">temp</code> o <code class="font-mono">%temp%</code> ante un incidente real, registra o respalda la evidencia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tabla Comparativa -->
+                <div>
+                    <h3 class="font-display font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wide mb-2.5">Tabla Comparativa</h3>
+                    <div class="overflow-x-auto rounded-2xl border border-indigo-200 bg-white">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-cyan-100 via-violet-100 to-fuchsia-100 text-slate-900 font-display">
+                                    <th class="p-3 border-b border-indigo-200">Comando</th>
+                                    <th class="p-3 border-b border-indigo-200">Ruta / Herramienta</th>
+                                    <th class="p-3 border-b border-indigo-200">Para qué sirve</th>
+                                    <th class="p-3 border-b border-indigo-200">Rol en Incidentes / Recuperación</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="p-3 font-mono font-extrabold text-rose-700 bg-rose-50/50">mrt</td>
+                                    <td class="p-3 font-semibold">Malicious Software Removal Tool</td>
+                                    <td class="p-3">Analiza y elimina malware específico.</td>
+                                    <td class="p-3">Erradica amenazas cuando el antivirus falla.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono font-extrabold text-amber-700 bg-amber-50/50">temp</td>
+                                    <td class="p-3 font-mono text-xs">C:\Windows\Temp</td>
+                                    <td class="p-3">Temporales del sistema (Admin).</td>
+                                    <td class="p-3">Detecta archivos ocultos a nivel sistema.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono font-extrabold text-cyan-700 bg-cyan-50/50">%temp%</td>
+                                    <td class="p-3 font-mono text-xs">AppData\Local\Temp</td>
+                                    <td class="p-3">Temporales del perfil de usuario.</td>
+                                    <td class="p-3">Contiene descargas/scripts típicos de phishing.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono font-extrabold text-emerald-700 bg-emerald-50/50">cleanmgr</td>
+                                    <td class="p-3 font-semibold">Liberador de espacio en disco</td>
+                                    <td class="p-3">Limpia cachés, volcados y residuos.</td>
+                                    <td class="p-3">Recupera espacio y estabiliza el sistema.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Espacio Visual para Anotaciones del Estudiante -->
+                <div class="bg-amber-50/80 border-2 border-dashed border-amber-300 rounded-2xl p-4 space-y-2">
+                    <label for="notas-estudiante" class="font-display font-bold text-xs sm:text-sm text-amber-950 flex items-center gap-1.5">
+                        <i class="fa-solid fa-highlighter text-amber-600"></i> Tus anotaciones de la Clase:
+                    </label>
+                    <textarea id="notas-estudiante" rows="3" placeholder="Escribe aquí tus observaciones, dudas para el docente o datos de tu práctica..."
+                        class="w-full p-3 bg-white/90 border border-amber-200 focus:border-amber-400 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 5: EVALUACIÓN Y TAREA PRÁCTICA
+        ====================================================================== -->
+        <section id="seccion-5" class="section-panel hidden space-y-8">
+            <!-- Encabezado de Sección 5 -->
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-emerald-100 to-cyan-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold">
+                    <i class="fa-solid fa-trophy text-emerald-600"></i> Comprueba lo Aprendido
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Evaluación y Tarea Práctica
+                </h2>
+                <p class="text-slate-600 text-xs sm:text-sm">
+                    Resuelve los casos prácticos con el contenido estudiado en clases.
+                </p>
+            </div>
+
+            <!-- PARTE A: EVALUACIÓN INTERACTIVA CON CONTADOR Y BARRA ANIMADA -->
+            <div class="tech-card border-2 border-violet-300 rounded-3xl p-5 sm:p-7 shadow-md space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+                    <div class="space-y-1">
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-violet-600"></i> Mini-Evaluación
+                        </h3>
+                        <p id="eval-rango-texto" class="text-xs font-bold text-cyan-700">Explorador de Incidentes: Recuerda capturar tu proceso y subirlo en plataforma</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-violet-50 border border-violet-200 px-3.5 py-1.5 rounded-2xl text-right">
+                            <span class="text-[10px] font-bold uppercase text-slate-500 block">Puntaje</span>
+                            <span class="font-display text-lg font-extrabold text-violet-700"><span id="eval-score">0</span> / <span id="eval-total">4</span></span>
+                        </div>
+                        <button onclick="reiniciarEvaluacion()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right text-violet-600"></i> Reiniciar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de Puntaje Animada -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[11px] font-mono font-bold text-slate-500">
+                        <span>PROGRESO DE EVALUACIÓN</span>
+                        <span id="eval-pct-label">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                        <div id="eval-score-bar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Preguntas Dinámicas -->
+                <div id="evaluacion-preguntas-box" class="space-y-4"></div>
+            </div>
+
+            <!-- PARTE B: TAREA PRÁCTICA PASO A PASO CON CASILLAS INTERACTIVAS -->
+            <div class="tech-card border-2 border-emerald-300 rounded-3xl p-5 sm:p-7 shadow-md space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-100 pb-4">
+                    <div>
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-1">
+                            <i class="fa-solid fa-flask-vial mr-1"></i> Misión práctica 
+                        </span>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">
+                            Tarea
+                        </h3>
+                    </div>
+                    <span id="mision-contador" class="text-xs font-mono font-extrabold bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+                        0 / 4 Completados
+                    </span>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950 flex items-start gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-amber-600 text-base mt-0.5 shrink-0"></i>
+                    <span><strong>Guía de Resolución:</strong> Marca la casilla correspondiente al ejecutar cada comando en tu equipo. Realiza captura de cada ejecución, pega las capturas en un documeto y sube el archivo en formato pdf a la plataforma. Recuerda que si al eliminar archivos temporales Windows indica que están <em>"en uso"</em>, pulsa <strong>Omitir</strong>.</span>
+                </div>
+
+                <!-- Barra de Misión Animada -->
+                <div class="w-full h-3 bg-emerald-100/70 rounded-full overflow-hidden border border-emerald-200">
+                    <div id="mision-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-500 ease-out rounded-full" style="width: 0%"></div>
+                </div>
+
+                <!-- 4 Pasos Interactivos -->
+                <div class="space-y-3">
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-cyan-50/75 border-2 border-cyan-200 hover:border-cyan-400 cursor-pointer transition">
+                        <input type="checkbox" id="mision-1" class="mision-cb mt-1 w-5 h-5 rounded accent-cyan-600" onchange="actualizarMisionPractica()">
+                        <div class="text-xs sm:text-sm">
+                            <strong class="font-display text-cyan-950 block mb-0.5">1. Revisar temporales de usuario (<code class="font-mono">%temp%</code>)</strong>
+                            <span class="text-slate-700">Abre <code class="font-mono font-bold">Win + R</code> &rarr; escribe <code class="font-mono font-bold text-cyan-700">%temp%</code>, observa si hay ejecutables extraños, limpia temporales y anota un hallazgo en tu cuaderno.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/75 border-2 border-amber-200 hover:border-amber-400 cursor-pointer transition">
+                        <input type="checkbox" id="mision-2" class="mision-cb mt-1 w-5 h-5 rounded accent-amber-600" onchange="actualizarMisionPractica()">
+                        <div class="text-xs sm:text-sm">
+                            <strong class="font-display text-amber-950 block mb-0.5">2. Inspeccionar temporales del sistema (<code class="font-mono">temp</code>)</strong>
+                            <span class="text-slate-700">Abre <code class="font-mono font-bold">Win + R</code> &rarr; escribe <code class="font-mono font-bold text-amber-700">temp</code>, aprueba permisos de Administrador y limpia archivos residuales con precaución.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-rose-50/75 border-2 border-rose-200 hover:border-rose-400 cursor-pointer transition">
+                        <input type="checkbox" id="mision-3" class="mision-cb mt-1 w-5 h-5 rounded accent-rose-600" onchange="actualizarMisionPractica()">
+                        <div class="text-xs sm:text-sm">
+                            <strong class="font-display text-rose-950 block mb-0.5">3. Ejecutar análisis con MRT (<code class="font-mono">mrt</code>)</strong>
+                            <span class="text-slate-700">Abre <code class="font-mono font-bold">Win + R</code> &rarr; escribe <code class="font-mono font-bold text-rose-700">mrt</code> y corre un análisis para verificar el estado de seguridad del sistema.</span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50/75 border-2 border-emerald-200 hover:border-emerald-400 cursor-pointer transition">
+                        <input type="checkbox" id="mision-4" class="mision-cb mt-1 w-5 h-5 rounded accent-emerald-600" onchange="actualizarMisionPractica()">
+                        <div class="text-xs sm:text-sm">
+                            <strong class="font-display text-emerald-950 block mb-0.5">4. Liberar y recuperar espacio (<code class="font-mono">cleanmgr</code>)</strong>
+                            <span class="text-slate-700">Abre <code class="font-mono font-bold">Win + R</code> &rarr; escribe <code class="font-mono font-bold text-emerald-700">cleanmgr</code>, limpia archivos del sistema y anota cuánto espacio recuperaste.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA INFERIOR DE NAVEGACIÓN (ANTERIOR / SIGUIENTE) -->
+    <footer class="sticky bottom-0 z-30 bg-white/92 backdrop-blur-xl border-t-2 border-indigo-200/70 py-3 px-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <button id="btn-prev-sec" onclick="moverSeccion(-1)" disabled
+                class="px-4 sm:px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-display font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Regresar</span>
+            </button>
+
+            <!-- Indicadores de las 5 Secciones -->
+            <div class="flex items-center gap-1.5" id="footer-step-dots">
+                <span class="w-5 h-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 transition-all"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-300 transition-all"></span>
+            </div>
+
+            <button id="btn-next-sec" onclick="moverSeccion(1)"
+                class="px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-fuchsia-500 hover:opacity-95 text-white font-display font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+                <span id="btn-next-sec-label">Avanzar</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRADO: NAVEGACIÓN POR 5 SECCIONES, CICLO, COMANDOS, SIMULADOR Y EVALUACIÓN -->
+    <script>
+        let seccionActiva = 1;
+        const TOTAL_SECCIONES = 5;
+
+        // Navegación entre las 5 secciones
+        function irASeccion(num) {
+            if (num < 1 || num > TOTAL_SECCIONES) return;
+            seccionActiva = num;
+
+            for (let i = 1; i <= TOTAL_SECCIONES; i++) {
+                const sec = document.getElementById(`seccion-${i}`);
+                const tab = document.getElementById(`tab-btn-${i}`);
+                const badge = tab.querySelector('span');
+
+                if (i === seccionActiva) {
+                    sec.classList.remove('hidden');
+                    tab.className = "step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-sm";
+                    badge.className = "w-5 h-5 rounded-lg bg-white/25 text-white text-[11px] flex items-center justify-center font-extrabold";
+                    tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    sec.classList.add('hidden');
+                    tab.className = "step-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 hover:border-violet-300 hover:text-violet-700";
+                    badge.className = "w-5 h-5 rounded-lg bg-slate-100 text-slate-700 text-[11px] flex items-center justify-center font-bold";
+                }
+            }
+
+            document.getElementById('step-indicator-text').textContent = `Sección ${seccionActiva} de ${TOTAL_SECCIONES}`;
+            document.getElementById('global-progress-bar').style.width = `${(seccionActiva / TOTAL_SECCIONES) * 100}%`;
+
+            const dots = document.getElementById('footer-step-dots').children;
+            for (let idx = 0; idx < dots.length; idx++) {
+                if (idx + 1 === seccionActiva) {
+                    dots[idx].className = "w-5 h-2.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 transition-all";
+                } else if (idx + 1 < seccionActiva) {
+                    dots[idx].className = "w-2.5 h-2.5 rounded-full bg-violet-300 transition-all";
+                } else {
+                    dots[idx].className = "w-2.5 h-2.5 rounded-full bg-slate-300 transition-all";
+                }
+            }
+
+            const btnPrev = document.getElementById('btn-prev-sec');
+            const btnNext = document.getElementById('btn-next-sec');
+            const nextLabel = document.getElementById('btn-next-sec-label');
+
+            btnPrev.disabled = (seccionActiva === 1);
+
+            if (seccionActiva === TOTAL_SECCIONES) {
+                nextLabel.textContent = "Ir al Inicio";
+                btnNext.className = "px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-600 hover:opacity-95 text-white font-display font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-2";
+            } else {
+                nextLabel.textContent = "Siguiente";
+                btnNext.className = "px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-fuchsia-500 hover:opacity-95 text-white font-display font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center gap-2";
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function moverSeccion(delta) {
+            if (seccionActiva === TOTAL_SECCIONES && delta === 1) {
+                irASeccion(1);
+            } else {
+                irASeccion(seccionActiva + delta);
+            }
+        }
+
+        // Notificación Toast
+        function dispararToast(mensaje, estilo = 'info') {
+            const toast = document.getElementById('toast-notification');
+            const msg = document.getElementById('toast-message');
+            const icon = document.getElementById('toast-icon');
+
+            msg.textContent = mensaje;
+
+            if (estilo === 'success') {
+                toast.className = "fixed bottom-20 sm:bottom-20 right-4 left-4 sm:left-auto sm:max-w-sm z-50 transform transition-all duration-300 bg-white/95 backdrop-blur-md border-2 border-emerald-400 text-slate-800 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3";
+                icon.className = "w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-white flex items-center justify-center shrink-0";
+                icon.innerHTML = '<i class="fa-solid fa-check-double"></i>';
+            } else if (estilo === 'warn') {
+                toast.className = "fixed bottom-20 sm:bottom-20 right-4 left-4 sm:left-auto sm:max-w-sm z-50 transform transition-all duration-300 bg-white/95 backdrop-blur-md border-2 border-amber-400 text-slate-800 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3";
+                icon.className = "w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shrink-0";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                toast.className = "fixed bottom-20 sm:bottom-20 right-4 left-4 sm:left-auto sm:max-w-sm z-50 transform transition-all duration-300 bg-white/95 backdrop-blur-md border-2 border-cyan-400 text-slate-800 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3";
+                icon.className = "w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 text-white flex items-center justify-center shrink-0";
+                icon.innerHTML = '<i class="fa-solid fa-bolt"></i>';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // SECCIÓN 1: Interactividad del Ciclo de Incidentes
+        const infoCicloIncidentes = {
+            1: {
+                titulo: "1. Detección — Inspecciona pistas en temp y %temp%",
+                claseBox: "p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm text-amber-950 leading-relaxed",
+                texto: "Cuando notas lentitud repentina o alertas extrañas, abrir <code>%temp%</code> (usuario) y <code>temp</code> (sistema) con <strong>Win + R</strong> permite detectar archivos ejecutables o scripts recientes sospechosos."
+            },
+            2: {
+                titulo: "2. Contención y Erradicación — Neutraliza con mrt y limpieza",
+                claseBox: "p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-xs sm:text-sm text-rose-950 leading-relaxed",
+                texto: "Ejecuta <code>mrt</code> desde <strong>Win + R</strong> para escanear y eliminar malware activo, y limpia los archivos temporales residuales para frenar la persistencia o reinfección."
+            },
+            3: {
+                titulo: "3. Recuperación — Restaura espacio y fluidez con cleanmgr",
+                claseBox: "p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-xs sm:text-sm text-emerald-950 leading-relaxed",
+                texto: "Tras erradicar el incidente, <code>cleanmgr</code> libera espacio ocupado por volcados de error, cachés y archivos de sistema para devolver el equipo a operación normal."
+            },
+            4: {
+                titulo: "4. Post-Incidente — Documenta y fortalece la prevención",
+                claseBox: "p-4 rounded-2xl bg-sky-50 border-2 border-sky-300 text-xs sm:text-sm text-sky-950 leading-relaxed",
+                texto: "Registra los hallazgos, revisa los reportes generados y aplica rutinas preventivas de limpieza y análisis para responder aún más rápido en futuros incidentes."
+            }
+        };
+
+        function mostrarInfoCiclo(etapa) {
+            const box = document.getElementById('ciclo-detalle-box');
+            const data = infoCicloIncidentes[etapa];
+            if (!data) return;
+
+            // Resaltar nodo SVG con animación
+            for (let i = 1; i <= 4; i++) {
+                const node = document.getElementById(`svg-node-${i}`);
+                if (i === etapa) {
+                    node.style.transform = "scale(1.06)";
+                } else {
+                    node.style.transform = "scale(1)";
+                }
+            }
+
+            box.className = data.claseBox + " section-panel";
+            box.innerHTML = `<strong class="font-display block mb-1">${data.titulo}</strong><p>${data.texto}</p>`;
+        }
+
+        // SECCIÓN 2: Detalle de los 4 Comandos con Ilustración SVG Animada
+        const catalogoComandos = {
+            'mrt': {
+                cmd: 'mrt',
+                nombre: 'Malicious Software Removal Tool',
+                etiqueta: 'Erradicación de Malware',
+                badge: 'bg-rose-100 text-rose-800 border-rose-300',
+                border: 'border-rose-300',
+                btnActivo: 'bg-rose-50 border-2 border-rose-400 shadow-sm',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-20 svg-float">
+                    <path d="M60 10 L96 24 V50 C96 70 80 82 60 86 C40 82 24 70 24 50 V24 Z" fill="#ffe4e6" stroke="#f43f5e" stroke-width="3"/>
+                    <circle cx="60" cy="48" r="14" fill="#fb7185" opacity="0.25">
+                        <animate attributeName="r" values="11;16;11" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    <path d="M53 48 L58 53 L68 42" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`,
+                comoUsar: 'Presiona <strong>Windows + R</strong>, escribe <code>mrt</code> y pulsa <strong>Enter</strong>. Acepta el permiso de Administrador y selecciona <em>Análisis rápido</em> o <em>Análisis completo</em>.',
+                paraQueSirve: 'Herramienta integrada de Microsoft que busca y elimina familias específicas de software malintencionado (troyanos, gusanos y rootkits).',
+                claveIncidente: 'Resulta vital durante un incidente cuando el antivirus principal fue bloqueado o deshabilitado por el malware, permitiendo erradicarlo sin depender de instalar programas externos.'
+            },
+            'temp': {
+                cmd: 'temp',
+                nombre: 'Temporales del Sistema (C:\\Windows\\Temp)',
+                etiqueta: 'Detección a Nivel Sistema',
+                badge: 'bg-amber-100 text-amber-800 border-amber-300',
+                border: 'border-amber-300',
+                btnActivo: 'bg-amber-50 border-2 border-amber-400 shadow-sm',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-20 svg-float">
+                    <rect x="20" y="22" width="80" height="52" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+                    <path d="M20 34 H100" stroke="#f59e0b" stroke-width="2.5"/>
+                    <circle cx="60" cy="54" r="9" fill="#f59e0b" opacity="0.3">
+                        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.2s" repeatCount="indefinite"/>
+                    </circle>
+                    <text x="60" y="57" text-anchor="middle" fill="#92400e" font-size="9" font-weight="800" font-family="JetBrains Mono">SYS</text>
+                </svg>`,
+                comoUsar: 'Presiona <strong>Windows + R</strong>, escribe <code>temp</code> y pulsa <strong>Enter</strong>. Concede permisos de Administrador, revisa archivos sospechosos y borra los temporales no en uso.',
+                paraQueSirve: 'Abre la carpeta temporal compartida del sistema operativo donde Windows y servicios elevados guardan archivos provisionales.',
+                claveIncidente: 'Si un atacante logra escalar privilegios a Administrador, suele esconder herramientas o scripts en <code>C:\\Windows\\Temp</code>. Revisarla ayuda a detectar actividad maliciosa del sistema.'
+            },
+            '%temp%': {
+                cmd: '%temp%',
+                nombre: 'Temporales del Usuario (AppData\\Local\\Temp)',
+                etiqueta: 'Contención y Análisis de Usuario',
+                badge: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+                border: 'border-cyan-300',
+                btnActivo: 'bg-cyan-50 border-2 border-cyan-400 shadow-sm',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-20 svg-float">
+                    <rect x="22" y="20" width="76" height="54" rx="12" fill="#e0f2fe" stroke="#06b6d4" stroke-width="3"/>
+                    <circle cx="60" cy="40" r="8" fill="#0284c7"/>
+                    <path d="M44 62 C44 53 76 53 76 62" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                </svg>`,
+                comoUsar: 'Presiona <strong>Windows + R</strong>, escribe <code>%temp%</code> y pulsa <strong>Enter</strong>. Inspecciona ejecutables o scripts recientes antes de vaciar los archivos residuales.',
+                paraQueSirve: 'Variable de entorno que abre la carpeta temporal del perfil de usuario actual, usada por navegadores, correos e instaladores.',
+                claveIncidente: 'Es uno de los puntos más frecuentes donde aterrizan archivos descargados desde correos falsos (phishing) o enlaces maliciosos, ya que el usuario puede escribir allí sin ser Administrador.'
+            },
+            'cleanmgr': {
+                cmd: 'cleanmgr',
+                nombre: 'Liberador de Espacio en Disco',
+                etiqueta: 'Recuperación y Estabilización',
+                badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                border: 'border-emerald-300',
+                btnActivo: 'bg-emerald-50 border-2 border-emerald-400 shadow-sm',
+                svg: `<svg viewBox="0 0 120 90" class="w-28 h-20 svg-float">
+                    <circle cx="60" cy="46" r="24" fill="#d1fae5" stroke="#10b981" stroke-width="3"/>
+                    <path d="M50 48 L57 55 L72 39" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                        <animate attributeName="stroke-dasharray" from="0,40" to="40,0" dur="1.8s" repeatCount="indefinite"/>
+                    </path>
+                </svg>`,
+                comoUsar: 'Presiona <strong>Windows + R</strong>, escribe <code>cleanmgr</code> y pulsa <strong>Enter</strong>. Elige la unidad (usualmente <code>C:</code>) y haz clic en <em>Limpiar archivos de sistema</em>.',
+                paraQueSirve: 'Elimina archivos temporales antiguos, volcados de memoria por fallos, cachés y restos de actualizaciones para liberar espacio en disco.',
+                claveIncidente: 'En la fase de recuperación informática, libera espacio crítico cuando un incidente saturó el almacenamiento con registros o fallos, ayudando a que el sistema opere con normalidad.'
+            }
+        };
+
+        function seleccionarComando(clave) {
+            const item = catalogoComandos[clave];
+            if (!item) return;
+
+            ['mrt', 'temp', '%temp%', 'cleanmgr'].forEach(k => {
+                const btn = document.getElementById(`btn-cmd-${k}`);
+                if (k === clave) {
+                    btn.className = `tech-card-lift p-3.5 sm:p-4 rounded-2xl ${catalogoComandos[k].btnActivo} text-left transition`;
+                } else {
+                    btn.className = "tech-card-lift p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-violet-300 text-left transition";
+                }
+            });
+
+            const panel = document.getElementById('panel-comando-activo');
+            panel.className = `tech-card border-2 ${item.border} rounded-3xl p-5 sm:p-8 shadow-md section-panel`;
+            panel.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-extrabold border ${item.badge}">${item.etiqueta}</span>
+                            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2.5">
+                                <code class="font-mono bg-slate-900 text-cyan-300 px-3 py-0.5 rounded-xl text-base sm:text-lg">${item.cmd}</code>
+                                <span>${item.nombre}</span>
+                            </h3>
+                        </div>
+                        <div class="self-center sm:self-auto">${item.svg}</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <strong class="font-display text-slate-900 block"><i class="fa-solid fa-keyboard text-cyan-600 mr-1"></i> ¿Cómo se usa?</strong>
+                            <p class="text-slate-700 leading-relaxed">${item.comoUsar}</p>
+                        </div>
+                        <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <strong class="font-display text-slate-900 block"><i class="fa-solid fa-gear text-violet-600 mr-1"></i> ¿Para qué se usa?</strong>
+                            <p class="text-slate-700 leading-relaxed">${item.paraQueSirve}</p>
+                        </div>
+                        <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                            <strong class="font-display text-slate-900 block"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Clave en Incidentes y Recuperación</strong>
+                            <p class="text-slate-700 leading-relaxed">${item.claveIncidente}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-1">
+                        <button onclick="probarEnSimulador('${item.cmd}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-display font-bold transition flex items-center gap-2">
+                            <span>Simular <code class="font-mono text-cyan-300">${item.cmd}</code> ahora</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // SECCIÓN 3: Simulador Interactivo Win + R
+        const inputSim = document.getElementById('run-command-input');
+        let intervaloSim = null;
+
+        inputSim.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                correrSimuladorWinR();
+            }
+        });
+
+        function autocompletarComando(cmd) {
+            inputSim.value = cmd;
+            inputSim.focus();
+            const win = document.getElementById('win-run-window');
+            win.classList.remove('run-window-anim');
+            void win.offsetWidth;
+            win.classList.add('run-window-anim');
+        }
+
+        function probarEnSimulador(cmd) {
+            irASeccion(3);
+            autocompletarComando(cmd);
+            setTimeout(() => correrSimuladorWinR(), 260);
+        }
+
+        function resetearSimuladorWinR() {
+            if (intervaloSim) clearInterval(intervaloSim);
+            inputSim.value = '';
+            document.getElementById('sim-badge').textContent = 'Listo';
+            document.getElementById('sim-badge').className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+            document.getElementById('sim-progress-box').classList.add('hidden');
+            document.getElementById('sim-nota-docente').classList.add('hidden');
+            document.getElementById('sim-visor-contenido').innerHTML = `
+                <div class="flex flex-col items-center justify-center py-8 text-center space-y-2.5">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-100 to-violet-100 text-violet-600 flex items-center justify-center text-2xl svg-float">
+                        <i class="fa-solid fa-radar"></i>
+                    </div>
+                    <p class="max-w-sm text-xs sm:text-sm text-slate-500">
+                        Ejecuta un comando en la ventana <strong class="text-slate-800">Win + R</strong> para ver su <strong class="text-cyan-700">ruta</strong>, <strong class="text-violet-700">tipo de análisis/limpieza</strong> e <strong class="text-emerald-700">impacto en recuperación</strong>.
+                    </p>
+                </div>`;
+        }
+
+        function correrSimuladorWinR() {
+            const cmd = inputSim.value.trim().toLowerCase();
+            if (!cmd) {
+                dispararToast("Escribe o selecciona mrt, temp, %temp% o cleanmgr", "warn");
+                return;
+            }
+
+            const badge = document.getElementById('sim-badge');
+            const progBox = document.getElementById('sim-progress-box');
+            const progText = document.getElementById('sim-progress-text');
+            const progPct = document.getElementById('sim-progress-pct');
+            const progFill = document.getElementById('sim-progress-fill');
+            const visor = document.getElementById('sim-visor-contenido');
+            const nota = document.getElementById('sim-nota-docente');
+
+            const perfilesSim = {
+                'mrt': {
+                    badge: 'mrt.exe • Erradicación',
+                    badgeCls: 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800',
+                    progresoMsg: 'Escaneando procesos y firmas de malware...',
+                    ruta: 'C:\\Windows\\System32\\mrt.exe',
+                    tipo: 'Análisis anti-malware nativo (rápido / completo / personalizado)',
+                    impacto: 'Neutraliza amenazas activas y reduce el riesgo de persistencia cuando el antivirus está comprometido.',
+                    notaDocente: '<strong>Tip Docente:</strong> Tras ejecutar <code>mrt</code>, revisa si se detectó alguna amenaza y verifica que el equipo no vuelva a mostrar alertas.'
+                },
+                'temp': {
+                    badge: 'C:\\Windows\\Temp',
+                    badgeCls: 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800',
+                    progresoMsg: 'Inspeccionando carpeta temporal del sistema...',
+                    ruta: 'C:\\Windows\\Temp',
+                    tipo: 'Inspección y limpieza de archivos temporales del sistema (Admin)',
+                    impacto: 'Ayuda a ubicar archivos sospechosos de nivel sistema y libera espacio residual.',
+                    notaDocente: '<strong>Tip Docente:</strong> Recuerda que <code>temp</code> apunta al sistema operativo; omite archivos que Windows indique que están en uso.'
+                },
+                '%temp%': {
+                    badge: 'AppData\\Local\\Temp',
+                    badgeCls: 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800',
+                    progresoMsg: 'Abriendo carpeta temporal del usuario actual...',
+                    ruta: 'C:\\Users\\Estudiante\\AppData\\Local\\Temp',
+                    tipo: 'Revisión y depuración de temporales del perfil de usuario',
+                    impacto: 'Contiene archivos generados por apps o descargas; clave para detectar payloads de phishing y liberar caché.',
+                    notaDocente: '<strong>Tip Docente:</strong> Compara siempre <code>%temp%</code> (usuario) con <code>temp</code> (sistema) en tus prácticas de soporte.'
+                },
+                'cleanmgr': {
+                    badge: 'cleanmgr • Recuperación',
+                    badgeCls: 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800',
+                    progresoMsg: 'Calculando espacio recuperable en disco...',
+                    ruta: 'C:\\Windows\\System32\\cleanmgr.exe (Unidad C:)',
+                    tipo: 'Limpieza profunda de archivos del sistema, cachés y volcados',
+                    impacto: 'Recupera gigabytes de almacenamiento y mejora la estabilidad y velocidad en la fase de recuperación.',
+                    notaDocente: '<strong>Tip Docente:</strong> Selecciona <em>"Limpiar archivos de sistema"</em> dentro de <code>cleanmgr</code> para depurar actualizaciones antiguas y volcados.'
+                }
+            };
+
+            if (intervaloSim) clearInterval(intervaloSim);
+
+            if (!perfilesSim[cmd]) {
+                progBox.classList.add('hidden');
+                nota.classList.add('hidden');
+                badge.textContent = 'No reconocido';
+                badge.className = 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700';
+                visor.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm space-y-1">
+                        <strong class="block"><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Comando "${cmd}" no disponible en esta práctica</strong>
+                        <p>Prueba con <code class="font-mono font-bold">mrt</code>, <code class="font-mono font-bold">temp</code>, <code class="font-mono font-bold">%temp%</code> o <code class="font-mono font-bold">cleanmgr</code>.</p>
+                    </div>`;
+                return;
+            }
+
+            const p = perfilesSim[cmd];
+            badge.textContent = p.badge;
+            badge.className = p.badgeCls;
+            nota.classList.add('hidden');
+            progBox.classList.remove('hidden');
+            progText.textContent = p.progresoMsg;
+
+            let pct = 0;
+            progFill.style.width = '0%';
+            progPct.textContent = '0%';
+            visor.innerHTML = `<div class="py-6 text-center font-mono text-xs font-bold text-violet-600 animate-pulse">Ejecutando ${cmd}...</div>`;
+
+            intervaloSim = setInterval(() => {
+                pct += 25;
+                progFill.style.width = `${pct}%`;
+                progPct.textContent = `${pct}%`;
+
+                if (pct >= 100) {
+                    clearInterval(intervaloSim);
+                    visor.innerHTML = `
+                        <div class="space-y-3 section-panel">
+                            <div class="p-3.5 rounded-2xl bg-cyan-50/80 border border-cyan-200">
+                                <span class="text-[11px] font-mono font-extrabold uppercase text-cyan-800 block">Ruta / Ejecutable</span>
+                                <code class="font-mono text-xs sm:text-sm font-bold text-slate-900">${p.ruta}</code>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-violet-50/80 border border-violet-200">
+                                <span class="text-[11px] font-mono font-extrabold uppercase text-violet-800 block">Tipo de Análisis o Limpieza</span>
+                                <p class="text-xs sm:text-sm text-slate-700 font-medium mt-0.5">${p.tipo}</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+                                <span class="text-[11px] font-mono font-extrabold uppercase text-emerald-800 block">Impacto en Recuperación</span>
+                                <p class="text-xs sm:text-sm text-slate-700 font-medium mt-0.5">${p.impacto}</p>
+                            </div>
+                        </div>`;
+                    nota.innerHTML = p.notaDocente;
+                    nota.classList.remove('hidden');
+                }
+            }, 150);
+        }
+
+        // SECCIÓN 4: Copiar Resumen al Portapapeles
+        function copiarResumenCuaderno() {
+            const extraNotas = document.getElementById('notas-estudiante').value.trim();
+            let resumen = `RESUMEN DE CLASE — COMANDOS WINDOWS + R (MANEJO DE INCIDENTES Y RECUPERACIÓN)
+================================================================================
+- mrt: Malicious Software Removal Tool. Busca y elimina malware; clave cuando el antivirus falla.
+- temp: Abre C:\\Windows\\Temp (temporales del sistema, requiere Admin). Útil para detectar archivos sospechosos del sistema.
+- %temp%: Abre AppData\\Local\\Temp (temporales del usuario). Clave en incidentes por descargas/phishing y limpieza de usuario.
+- cleanmgr: Liberador de espacio en disco. Limpia cachés, volcados y residuos para recuperar espacio y estabilizar el equipo.`;
+
+            if (extraNotas) {
+                resumen += `\n\nMIS NOTAS DE CLASE:\n${extraNotas}`;
+            }
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = resumen;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                dispararToast("¡Resumen copiado al portapapeles con éxito!", "success");
+            } catch (err) {
+                dispararToast("No se pudo copiar automáticamente; selecciona el texto.", "warn");
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        // SECCIÓN 5A: Mini-Evaluación Interactiva
+        const preguntasEval = [
+            {
+                id: 1,
+                texto: "1. Un usuario abrió un correo sospechoso y sospechas que descargó un archivo malicioso en su carpeta temporal de perfil. ¿Qué comando usas con Windows + R?",
+                opciones: ["%temp%", "cleanmgr", "mrt", "temp"],
+                correcta: 0,
+                retro: "¡Muy bien! %temp% abre la carpeta temporal del perfil de usuario actual, donde suelen guardarse descargas y archivos temporales."
+            },
+            {
+                id: 2,
+                texto: "2. El antivirus de un equipo fue bloqueado por un malware y necesitas correr una herramienta nativa de Microsoft para erradicarlo. ¿Qué comando escribes?",
+                opciones: ["temp", "mrt", "%temp%", "cleanmgr"],
+                correcta: 1,
+                retro: "¡Correcto! mrt ejecuta la herramienta integrada de eliminación de software malintencionado de Windows."
+            },
+            {
+                id: 3,
+                texto: "3. Necesitas inspeccionar la carpeta temporal del sistema operativo (C:\\Windows\\Temp) con permisos de Administrador. ¿Qué comando abres?",
+                opciones: ["cleanmgr", "%temp%", "temp", "mrt"],
+                correcta: 2,
+                retro: "¡Excelente! temp abre C:\\Windows\\Temp, correspondiente a los archivos temporales del sistema."
+            },
+            {
+                id: 4,
+                texto: "4. Tras contener un incidente, el disco está saturado de volcados de error y archivos obsoletos y necesitas recuperar espacio y estabilidad. ¿Qué comando usas?",
+                opciones: ["mrt", "%temp%", "temp", "cleanmgr"],
+                correcta: 3,
+                retro: "¡Genial! cleanmgr lanza el Liberador de espacio en disco para depurar residuos y apoyar la recuperación informática."
+            }
+        ];
+
+        let estadoEval = {};
+
+        function pintarEvaluacion() {
+            const box = document.getElementById('evaluacion-preguntas-box');
+            box.innerHTML = '';
+            document.getElementById('eval-total').textContent = preguntasEval.length;
+
+            preguntasEval.forEach(q => {
+                const card = document.createElement('div');
+                card.className = "p-4 sm:p-5 rounded-2xl bg-white/90 border border-slate-200 space-y-3";
+
+                let btns = '';
+                q.opciones.forEach((op, idx) => {
+                    btns += `
+                        <button type="button" id="ev-q${q.id}-o${idx}" onclick="responderEval(${q.id}, ${idx})"
+                            class="w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-violet-50 border border-slate-200 hover:border-violet-400 text-xs sm:text-sm font-mono font-bold text-slate-800 transition flex items-center justify-between">
+                            <span>${op}</span>
+                            <span id="ev-q${q.id}-ic${idx}"></span>
+                        </button>`;
+                });
+
+                card.innerHTML = `
+                    <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${q.texto}</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${btns}</div>
+                    <div id="ev-q${q.id}-fb" class="hidden p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                `;
+                box.appendChild(card);
+            });
+        }
+
+        function responderEval(qId, idxElegido) {
+            if (estadoEval[qId] !== undefined) return;
+            const q = preguntasEval.find(item => item.id === qId);
+            const acierto = (idxElegido === q.correcta);
+            estadoEval[qId] = acierto;
+
+            q.opciones.forEach((_, idx) => {
+                const btn = document.getElementById(`ev-q${qId}-o${idx}`);
+                const ic = document.getElementById(`ev-q${qId}-ic${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-violet-50', 'hover:border-violet-400');
+
+                if (idx === q.correcta) {
+                    btn.className = "w-full text-left px-3.5 py-2.5 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-xs sm:text-sm font-mono font-extrabold text-emerald-900 flex items-center justify-between";
+                    ic.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                } else if (idx === idxElegido && !acierto) {
+                    btn.className = "w-full text-left px-3.5 py-2.5 rounded-xl bg-rose-50 border-2 border-rose-400 text-xs sm:text-sm font-mono font-extrabold text-rose-900 flex items-center justify-between";
+                    ic.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+                }
+            });
+
+            const fb = document.getElementById(`ev-q${qId}-fb`);
+            fb.classList.remove('hidden');
+            if (acierto) {
+                fb.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs sm:text-sm section-panel";
+                fb.innerHTML = `<strong><i class="fa-solid fa-sparkles text-emerald-600 mr-1"></i> ¡Correcto!</strong> ${q.retro}`;
+            } else {
+                fb.className = "p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 text-xs sm:text-sm section-panel";
+                fb.innerHTML = `<strong><i class="fa-solid fa-circle-info text-rose-500 mr-1"></i> Revisa este caso:</strong> ${q.retro}`;
+            }
+
+            actualizarMarcadorEval();
+        }
+
+        function actualizarMarcadorEval() {
+            const puntos = Object.values(estadoEval).filter(Boolean).length;
+            const total = preguntasEval.length;
+            const pct = Math.round((puntos / total) * 100);
+
+            document.getElementById('eval-score').textContent = puntos;
+            document.getElementById('eval-pct-label').textContent = `${pct}%`;
+            document.getElementById('eval-score-bar').style.width = `${pct}%`;
+
+            const rango = document.getElementById('eval-rango-texto');
+            if (puntos === total) {
+                rango.textContent = "¡Nivel Sobresaliente: Dominio Total de Win + R!";
+                rango.className = "text-xs font-extrabold text-emerald-700";
+                dispararToast("¡Excelente trabajo! Respondiste todos los casos correctamente.", "success");
+            } else if (puntos >= 2) {
+                rango.textContent = "Nivel Intermedio: Buen avance en respuesta a incidentes";
+                rango.className = "text-xs font-bold text-violet-700";
+            } else {
+                rango.textContent = "Nivel: Explorador de Incidentes";
+                rango.className = "text-xs font-bold text-cyan-700";
+            }
+        }
+
+        function reiniciarEvaluacion() {
+            estadoEval = {};
+            pintarEvaluacion();
+            actualizarMarcadorEval();
+            dispararToast("Evaluación reiniciada.", "info");
+        }
+
+        // SECCIÓN 5B: Tarea Práctica Paso a Paso
+        function actualizarMisionPractica() {
+            const checks = document.querySelectorAll('.mision-cb');
+            const guardado = {};
+            let hechos = 0;
+
+            checks.forEach(cb => {
+                guardado[cb.id] = cb.checked;
+                if (cb.checked) hechos++;
+            });
+
+            try {
+                localStorage.setItem('ciberaula_tech_mision_v2', JSON.stringify(guardado));
+            } catch (e) {}
+
+            const pct = Math.round((hechos / checks.length) * 100);
+            document.getElementById('mision-contador').textContent = `${hechos} / ${checks.length} Completados`;
+            document.getElementById('mision-progress-bar').style.width = `${pct}%`;
+
+            if (hechos === checks.length) {
+                dispararToast("¡Misión práctica completada al 100%!", "success");
+            }
+        }
+
+        function cargarMisionPractica() {
+            try {
+                const datos = JSON.parse(localStorage.getItem('ciberaula_tech_mision_v2'));
+                if (datos) {
+                    Object.keys(datos).forEach(id => {
+                        const cb = document.getElementById(id);
+                        if (cb) cb.checked = datos[id];
+                    });
+                    actualizarMisionPractica();
+                }
+            } catch (e) {}
+        }
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            seleccionarComando('mrt');
+            pintarEvaluacion();
+            cargarMisionPractica();
+        };
+    </script>
+</body>
+</html>
